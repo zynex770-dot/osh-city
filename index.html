@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>OSH CITY – Tower Builder</title>
+<meta name="description" content="OSH CITY – a free 2D crane tower-stacking arcade game. Drop the floors, build the city, beat your best record.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='12' fill='%23ffb52e' stroke='%236b3a05' stroke-width='3'/%3E%3Cpath d='M13 38V12h4v26zM8 13h30v4H8z' fill='%233a2a10'/%3E%3Crect x='28' y='24' width='10' height='8' rx='1.5' fill='%23fff6dc' stroke='%233a2a10' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ TOP NAVIGATION BAR ============ -->
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="icon-btn" id="btnBack" aria-label="Back to menu">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg>
+    </button>
+
+    <div class="pill" title="Best score">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="#ffc83d"><path d="M7 3h10v3h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 8.3 13H8a4 4 0 0 1-4-4V6h3V3Zm-1 5v1a2 2 0 0 0 1 1.7V8H6Zm12 0h-1v2.7A2 2 0 0 0 18 9V8Z"/></svg>
+      <span id="pillBest">0</span>
+      <button id="btnHelp" class="plus" aria-label="How to play">+</button>
+    </div>
+
+    <div class="spacer"></div>
+
+    <button class="icon-btn" id="btnSound" aria-label="Toggle sound">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/>
+        <path class="wave" d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>
+        <path class="slash" d="M17 9l5 6M22 9l-5 6"/>
+      </svg>
+    </button>
+    <button class="icon-btn" id="btnFav" aria-label="Favourite">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8L12 2.5Z"/></svg>
+    </button>
+    <button class="icon-btn" id="btnFull" aria-label="Fullscreen">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6M3 3l6 6M21 3l-6 6M3 21l6-6M21 21l-6-6"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="app">
+
+  <!-- ============ BRAND / SCORE BAR ============ -->
+  <section class="card brand">
+    <div class="logo">
+      <svg class="logo-icon" viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient>
+        </defs>
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#lg1)" stroke="#6b3a05" stroke-width="2.5"/>
+        <path d="M13 38V12h4v26z" fill="#3a2a10"/>
+        <path d="M8 13h30v4H8z" fill="#3a2a10"/>
+        <path d="M17 13 13 8h8z" fill="#3a2a10"/>
+        <path d="M33 17v7" stroke="#3a2a10" stroke-width="2"/>
+        <rect x="28" y="24" width="10" height="8" rx="1.5" fill="#fff6dc" stroke="#3a2a10" stroke-width="2"/>
+        <path d="M6 38h36" stroke="#3a2a10" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="logo-text"><b>OSH</b><i>CITY</i></div>
+    </div>
+    <div class="score-box">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2de28f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 6V4.5A1.5 1.5 0 0 0 14.5 3H5"/><circle cx="16.5" cy="13" r="1.2" fill="#2de28f"/></svg>
+      <span class="score-lbl">SCORE</span>
+      <span id="scoreVal">0</span>
+    </div>
+  </section>
+
+  <!-- ============ GAME STAGE ============ -->
+  <section class="stage" id="stage">
+    <canvas id="game" aria-label="OSH CITY game canvas"></canvas>
+
+    <div id="overlay" class="overlay hidden">
+      <div class="ov-card">
+        <div id="ovBadge" class="ov-badge hidden">NEW RECORD!</div>
+        <h2 id="ovTitle">GAME OVER</h2>
+        <p class="ov-sub" id="ovSub">The floor missed the tower</p>
+        <div class="ov-score" id="ovScore">0</div>
+        <div class="ov-stats">
+          <div><b id="ovFloors">0</b><span>Floors</span></div>
+          <div><b id="ovMult">x1.00</b><span>Multiplier</span></div>
+          <div><b id="ovPerfect">0</b><span>Perfect</span></div>
+        </div>
+        <button class="btn-main" id="btnAgain"><span>PLAY AGAIN</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTROL PANEL ============ -->
+  <section class="card panel">
+    <button class="btn-main" id="btnPrimary"><span>PLAY</span></button>
+    <button class="btn-bank hidden" id="btnBank" disabled>
+      <span class="bank-t">BANK</span>
+      <span class="bank-v" id="bankVal">0</span>
+    </button>
+
+    <div class="lbl">DIFFICULTY</div>
+    <div class="seg" id="seg">
+      <button data-diff="easy">Easy</button>
+      <button data-diff="medium" class="active">Medium</button>
+      <button data-diff="hard">Hard</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span>FLOORS</span><b id="stFloors">0</b></div>
+      <div class="stat"><span>MULTIPLIER</span><b id="stMult">x1.00</b></div>
+      <div class="stat"><span>BEST</span><b id="stBest">0</b></div>
+    </div>
+    <p class="hint">Space / click / tap = drop the floor &nbsp;•&nbsp; B = bank &nbsp;•&nbsp; R = restart &nbsp;•&nbsp; M = mute</p>
+  </section>
+</main>
+
+<!-- ============ HELP MODAL ============ -->
+<div id="help" class="modal hidden">
+  <div class="modal-card">
+    <h2>How to play</h2>
+    <ul>
+      <li>The crane swings a new floor. Press <b>BUILD</b> (Space / click / tap) to drop it.</li>
+      <li>Any part that hangs over the floor below is cut off, so the tower gets narrower.</li>
+      <li>Land within a few pixels for a <b>PERFECT</b> drop: no cut, bonus points, and after 3 perfects in a row the floor grows back.</li>
+      <li>Every floor raises the <b>multiplier</b> shown on the right side.</li>
+      <li><b>BANK</b> ends the run and scores <i>points × multiplier</i>. If a floor misses, you only keep the raw points.</li>
+      <li>Your best record is saved in this browser. This is a free arcade game – no money involved.</li>
+    </ul>
+    <button class="btn-main" id="helpClose"><span>GOT IT</span></button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
